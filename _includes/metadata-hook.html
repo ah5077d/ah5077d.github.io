@@ -1,18 +1,17 @@
-<!-- 한글 본문 폰트: Pretendard -->
+<!-- 로딩 화면은 세션당 한 번, 모션 줄이기 설정이면 생략 -->
+<script>
+  (function () {
+    try {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && !sessionStorage.getItem('hl-booted')) {
+        sessionStorage.setItem('hl-booted', '1');
+        document.documentElement.classList.add('hl-boot');
+        // 스크립트가 못 불러와져도 화면이 가려진 채로 남지 않게
+        setTimeout(function () { document.documentElement.classList.remove('hl-boot'); }, 3000);
+      }
+    } catch (e) {}
+  })();
+</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>
-  html body,
-  html body h1, html body h2, html body h3, html body h4, html body h5,
-  html body .post-title, html body #sidebar {
-    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  }
-  html body { letter-spacing: -0.01em; }
-  .post-content { line-height: 1.85; }
-  #sidebar .site-title { letter-spacing: -0.02em; }
-  /* 포인트 색: 프로필 이미지와 같은 오렌지 */
-  #sidebar .site-subtitle { color: #c2621c; font-style: normal; }
-  html[data-mode="dark"] #sidebar .site-subtitle { color: #ffa657; }
-  @media (prefers-color-scheme: dark) {
-    html:not([data-mode="light"]) #sidebar .site-subtitle { color: #ffa657; }
-  }
-</style>
+<link rel="stylesheet" href="{{ '/assets/css/hanna.css' | relative_url }}">
+<script src="{{ '/assets/js/hanna.js' | relative_url }}" defer></script>

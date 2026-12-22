@@ -1,0 +1,94 @@
+/* Hanna.log: 로딩 화면 + 홈 인트로 터미널 */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 로딩 화면 (세션당 한 번) ---------- */
+  function boot() {
+    var root = document.documentElement;
+    if (!root.classList.contains('hl-boot')) return;
+    var el = document.createElement('div');
+    el.id = 'hl-loader';
+    el.setAttribute('aria-hidden', 'true');
+    var pre = document.createElement('pre');
+    el.appendChild(pre);
+    document.body.appendChild(el);
+
+    var lines = [
+      '<span class="ac">hanna.log</span> booting...',
+      '[ <span class="ok">ok</span> ] mount /posts',
+      '[ <span class="ok">ok</span> ] load theme: terminal',
+      '[ <span class="ok">ok</span> ] start java · spring · k8s',
+      '<span class="bar">██████████████████</span> 100%'
+    ];
+    var i = 0;
+    function next() {
+      if (i < lines.length) {
+        pre.innerHTML += (i ? '\n' : '') + lines[i++];
+        setTimeout(next, 110);
+      } else {
+        setTimeout(done, 180);
+      }
+    }
+    function done() {
+      el.classList.add('out');
+      root.classList.remove('hl-boot');
+      setTimeout(function () { el.remove(); }, 400);
+    }
+    next();
+    setTimeout(done, 2500); // 무슨 일이 있어도 2.5초 안에는 닫힘
+  }
+
+  /* ---------- 홈 인트로 ---------- */
+  function intro() {
+    var list = document.getElementById('post-list');
+    var path = location.pathname.replace(/index\.html$/, '');
+    if (!list || (path !== '/' && path !== '')) return;
+
+    var box = document.createElement('div');
+    box.className = 'hl-term';
+    box.innerHTML =
+      '<div class="hl-term-bar"><i></i><i></i><i></i><span>hanna@log: ~</span></div>' +
+      '<div class="hl-term-body"></div>';
+    list.parentNode.insertBefore(box, list);
+    var body = box.querySelector('.hl-term-body');
+
+    var script = [
+      ['p', '$ '], ['c', 'whoami', true], ['n'],
+      ['o', '신한나 — Backend & Infra Engineer (6y)'], ['n'],
+      ['m', '돈이 움직이는 서비스를 틀리지 않게 만듭니다.'], ['n'], ['n'],
+      ['p', '$ '], ['c', 'cat stack.txt', true], ['n'],
+      ['o', 'Java · Spring Boot · MySQL · AWS EKS · Helm · ArgoCD'], ['n'], ['n'],
+      ['p', '$ '], ['c', 'ls focus/', true], ['n'],
+      ['o', 'ledger/  idempotency/  gitops/  security/'], ['n'],
+      ['p', '$ ']
+    ];
+
+    function span(cls) { var s = document.createElement('span'); s.className = cls; body.appendChild(s); return s; }
+    function finish() { var c = document.createElement('span'); c.className = 'hl-cursor'; body.appendChild(c); }
+
+    if (reduce) {
+      script.forEach(function (t) { if (t[0] === 'n') body.appendChild(document.createTextNode('\n')); else span(t[0]).textContent = t[1]; });
+      finish();
+      return;
+    }
+
+    var k = 0;
+    function step() {
+      if (k >= script.length) return finish();
+      var t = script[k++];
+      if (t[0] === 'n') { body.appendChild(document.createTextNode('\n')); return setTimeout(step, 40); }
+      var s = span(t[0]);
+      if (!t[2]) { s.textContent = t[1]; return setTimeout(step, 60); }
+      var j = 0;
+      (function type() {
+        s.textContent = t[1].slice(0, ++j);
+        if (j < t[1].length) setTimeout(type, 45); else setTimeout(step, 220);
+      })();
+    }
+    var startDelay = document.documentElement.classList.contains('hl-boot') ? 900 : 200;
+    setTimeout(step, startDelay);
+  }
+
+  function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+  ready(function () { boot(); intro(); });
+})();
