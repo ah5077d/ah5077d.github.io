@@ -138,3 +138,47 @@ article .content div[class*="language-"] .code-header > span {
 #post-list article[data-cat="공부"] { --cat-color: var(--cat-study); }
 #post-list article[data-cat] .categories { color: var(--cat-color); font-weight: 600; }
 #post-list article.card-wrapper:hover { box-shadow: 0 0 0 1px var(--cat-color, var(--hl-accent)); }
+
+/* ---------- 읽기 진행 바 ---------- */
+#hl-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 1100;
+  background: var(--hl-accent); box-shadow: 0 0 8px var(--hl-accent); transition: width .08s linear;
+}
+
+/* ---------- 소제목 앞 마크다운 기호 ---------- */
+article .content h2::before, article .content h3::before, article .content h4::before {
+  font-family: var(--hl-mono); color: var(--hl-accent); opacity: .55; font-weight: 400; margin-right: .35em;
+}
+article .content h2::before { content: "##"; }
+article .content h3::before { content: "###"; }
+article .content h4::before { content: "####"; }
+
+/* ---------- 선택 색 ---------- */
+::selection { background: rgba(255, 166, 87, .35); }
+
+/* ---------- 작성자 카드 ---------- */
+.hl-author {
+  display: flex; gap: 16px; align-items: center; margin: 2.5rem 0 1rem; padding: 18px 20px;
+  border: 1px solid var(--main-border-color); border-left: 4px solid var(--hl-accent); border-radius: 10px;
+  background: var(--card-bg);
+}
+.hl-author img { width: 64px; height: 64px; border-radius: 50%; flex: none; object-fit: cover; }
+.hl-author .name { font-weight: 700; color: var(--heading-color); }
+.hl-author .name small { font-family: var(--hl-mono); font-weight: 400; color: var(--text-muted-color); margin-left: 6px; }
+.hl-author .bio { margin: 2px 0 8px; color: var(--text-muted-color); font-size: .92rem; }
+.hl-author .links a { font-family: var(--hl-mono); font-size: .82rem; margin-right: 14px; }
+
+/* ---------- 사이드바 아바타: 호버하면 ASCII ---------- */
+#sidebar #avatar {
+  background: #0d1117 url("/assets/img/avatar-ascii.png") center / cover no-repeat; border-radius: 50%; overflow: hidden;
+}
+#sidebar #avatar img { transition: opacity .35s ease; }
+#sidebar #avatar:hover img { opacity: 0; }
+
+/* ---------- 404 ---------- */
+.hl-404 { margin: 1rem 0 3rem; }
+.hl-404 .hl-term-body { min-height: 0; }
+.hl-404 a.hl-cd {
+  display: inline-block; margin-top: 1.25rem; padding: 8px 16px; border-radius: 8px;
+  font-family: var(--hl-mono); color: #0d1117; background: var(--hl-accent); text-decoration: none; border: 0;
+}

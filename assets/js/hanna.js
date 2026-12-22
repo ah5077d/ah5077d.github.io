@@ -97,6 +97,36 @@
     });
   }
 
+  /* ---------- 글 페이지: 읽기 진행 바 + 작성자 카드 ---------- */
+  function postPage() {
+    var content = document.querySelector('article .content');
+    if (!content || !document.querySelector('article h1[data-toc-skip], article header h1')) return;
+
+    var bar = document.createElement('div');
+    bar.id = 'hl-progress';
+    document.body.appendChild(bar);
+    function update() {
+      var rect = content.getBoundingClientRect();
+      var total = content.offsetHeight - window.innerHeight;
+      var done = Math.min(Math.max(-rect.top, 0), Math.max(total, 1));
+      bar.style.width = (total > 0 ? (done / total) * 100 : 100) + '%';
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+
+    var avatar = document.querySelector('#avatar img');
+    var card = document.createElement('div');
+    card.className = 'hl-author';
+    card.innerHTML =
+      (avatar ? '<img alt="Hanna Shin" src="' + avatar.getAttribute('src') + '">' : '') +
+      '<div><div class="name">신한나<small>@ah5077d</small></div>' +
+      '<p class="bio">돈이 움직이는 서비스의 백엔드와 인프라를 만드는 6년차 엔지니어 · Java/Spring · AWS EKS · GitOps</p>' +
+      '<div class="links"><a href="https://github.com/ah5077d">github</a>' +
+      '<a href="mailto:ah5077@kakao.com">email</a><a href="/about/">about</a></div></div>';
+    content.parentNode.insertBefore(card, content.nextSibling);
+  }
+
   function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
-  ready(function () { boot(); intro(); categories(); });
+  ready(function () { boot(); intro(); categories(); postPage(); });
 })();

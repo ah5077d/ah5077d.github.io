@@ -2,6 +2,15 @@
 <script>
   (function () {
     try {
+      /* 처음 들어온 세션은 다크 모드로 시작 (토글로 바꾸면 그 선택을 따름) */
+      if (!sessionStorage.getItem('hl-mode-init')) {
+        sessionStorage.setItem('hl-mode-init', '1');
+        if (!sessionStorage.getItem('mode')) {
+          sessionStorage.setItem('mode', 'dark');
+          document.documentElement.setAttribute('data-mode', 'dark');
+          document.documentElement.setAttribute('data-bs-theme', 'dark');
+        }
+      }
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!reduce && !sessionStorage.getItem('hl-booted')) {
         sessionStorage.setItem('hl-booted', '1');
