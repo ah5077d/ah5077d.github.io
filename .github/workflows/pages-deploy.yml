@@ -45,6 +45,13 @@ jobs:
           ruby-version: 3.4
           bundler-cache: true
 
+      - name: Generate post covers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk fonts-dejavu-core > /dev/null
+          pip install --quiet pillow pyyaml
+          python3 tools/gen_covers.py
+
       - name: Build site
         run: bundle exec jekyll b -d "_site${{ steps.pages.outputs.base_path }}"
         env:

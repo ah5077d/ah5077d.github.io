@@ -89,6 +89,14 @@
     setTimeout(step, startDelay);
   }
 
+  /* ---------- 카테고리 색 (카드에 data-cat) ---------- */
+  function categories() {
+    document.querySelectorAll('#post-list article').forEach(function (a) {
+      var c = a.querySelector('.categories');
+      if (c) a.setAttribute('data-cat', c.textContent.split(',')[0].trim());
+    });
+  }
+
   function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
-  ready(function () { boot(); intro(); });
+  ready(function () { boot(); intro(); categories(); });
 })();

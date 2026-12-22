@@ -70,7 +70,6 @@ html body { letter-spacing: -0.01em; }
 /* 글 카드: 왼쪽 포인트 라인 */
 #post-list .card-wrapper { transition: transform .15s ease; }
 #post-list .card-wrapper:hover { transform: translateY(-2px); }
-#post-list .card-wrapper:hover .card { box-shadow: 0 0 0 1px var(--hl-accent); }
 
 /* 사이드바 선택 메뉴 */
 #sidebar .nav-item.active .nav-link { color: var(--hl-accent); }
@@ -114,3 +113,28 @@ html.hl-boot body > *:not(#hl-loader) { visibility: hidden; }
   #sidebar .site-title::after, .hl-cursor { animation: none; }
   #post-list .card-wrapper { transition: none; }
 }
+
+/* ---------- 코드블록: macOS 창 ---------- */
+:root[data-bs-theme="light"] { --hl-codebar-bg: #eaeef2; }
+:root[data-bs-theme="dark"]  { --hl-codebar-bg: #161b22; }
+.post-content div[class*="language-"] { border: 1px solid var(--main-border-color); border-radius: 10px; overflow: hidden; }
+.post-content div[class*="language-"] .code-header {
+  position: relative; background: var(--hl-codebar-bg); border-bottom: 1px solid var(--main-border-color);
+}
+.post-content div[class*="language-"] .code-header::before {
+  background: #ff5f57; box-shadow: 20px 0 0 0 #febc2e, 40px 0 0 0 #28c840;
+}
+.post-content div[class*="language-"] .code-header > span {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  font-family: var(--hl-mono); font-size: .78rem; opacity: .8; white-space: nowrap;
+}
+
+/* ---------- 카테고리 색 ---------- */
+:root { --cat-design: #2f81f7; --cat-trouble: #f85149; --cat-infra: #3fb950; --cat-study: #a371f7; }
+#post-list article[data-cat] { border-left: 4px solid var(--cat-color); overflow: hidden; }
+#post-list article[data-cat="설계"] { --cat-color: var(--cat-design); }
+#post-list article[data-cat="트러블슈팅"] { --cat-color: var(--cat-trouble); }
+#post-list article[data-cat="인프라"] { --cat-color: var(--cat-infra); }
+#post-list article[data-cat="공부"] { --cat-color: var(--cat-study); }
+#post-list article[data-cat] .categories { color: var(--cat-color); font-weight: 600; }
+#post-list article.card-wrapper:hover { box-shadow: 0 0 0 1px var(--cat-color, var(--hl-accent)); }

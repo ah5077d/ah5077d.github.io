@@ -3,9 +3,7 @@ title: 'Helm + ArgoCD로 "배포 = Git 커밋" 만들기'
 date: 2026-12-22 15:10:00 +0900
 categories: [인프라, GitOps]
 tags: [gitops, argocd, helm, eks, github-actions]
-image:
-  path: /assets/img/posts/gitops.png
-  alt: GitOps 배포
+cover: "git push -> sync"
 ---
 
 배포를 사람이 `kubectl apply`로 하면 "지금 클러스터에 뭐가 떠 있는지"를 아무도 정확히 모르게 된다.
