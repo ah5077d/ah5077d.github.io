@@ -7,7 +7,7 @@ html body .post-title, html body #sidebar {
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 }
 html body { letter-spacing: -0.01em; }
-.post-content { line-height: 1.85; }
+article .content { line-height: 1.85; }
 
 :root { --hl-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace; }
 
@@ -117,14 +117,14 @@ html.hl-boot body > *:not(#hl-loader) { visibility: hidden; }
 /* ---------- 코드블록: macOS 창 ---------- */
 :root[data-bs-theme="light"] { --hl-codebar-bg: #eaeef2; }
 :root[data-bs-theme="dark"]  { --hl-codebar-bg: #161b22; }
-.post-content div[class*="language-"] { border: 1px solid var(--main-border-color); border-radius: 10px; overflow: hidden; }
-.post-content div[class*="language-"] .code-header {
+article .content div[class*="language-"] { border: 1px solid var(--main-border-color); border-radius: 10px; overflow: hidden; }
+article .content div[class*="language-"] .code-header {
   position: relative; background: var(--hl-codebar-bg); border-bottom: 1px solid var(--main-border-color);
 }
-.post-content div[class*="language-"] .code-header::before {
+article .content div[class*="language-"] .code-header::before {
   background: #ff5f57; box-shadow: 20px 0 0 0 #febc2e, 40px 0 0 0 #28c840;
 }
-.post-content div[class*="language-"] .code-header > span {
+article .content div[class*="language-"] .code-header > span {
   position: absolute; left: 50%; transform: translateX(-50%);
   font-family: var(--hl-mono); font-size: .78rem; opacity: .8; white-space: nowrap;
 }
