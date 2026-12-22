@@ -127,6 +127,28 @@
     content.parentNode.insertBefore(card, content.nextSibling);
   }
 
+  /* ---------- 댓글(giscus) 색을 현재 모드에 맞춤 ---------- */
+  function giscusTheme() {
+    function apply() {
+      var f = document.querySelector('iframe.giscus-frame');
+      if (!f) return false;
+      var dark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+      f.contentWindow.postMessage({ giscus: { setConfig: { theme: dark ? 'dark' : 'light' } } }, 'https://giscus.app');
+      return true;
+    }
+    var tries = 0;
+    var t = setInterval(function () {
+      var f = document.querySelector('iframe.giscus-frame');
+      if (f && !f.dataset.hlHooked) {
+        f.dataset.hlHooked = '1';
+        f.addEventListener('load', function () { setTimeout(apply, 300); });
+        setTimeout(apply, 1200);
+      }
+      if (++tries > 40) clearInterval(t);
+    }, 250);
+    new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme'] });
+  }
+
   function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
-  ready(function () { boot(); intro(); categories(); postPage(); });
+  ready(function () { boot(); intro(); categories(); postPage(); giscusTheme(); });
 })();
