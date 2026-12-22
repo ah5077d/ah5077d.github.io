@@ -1,6 +1,6 @@
 ---
 title: 잔액이 틀어지지 않는 출금 흐름 설계하기
-date: 2026-12-22 16:00:00 +0900
+date: 2026-12-22 15:00:00 +0900
 categories: [Backend, Design]
 tags: [spring-boot, mysql, concurrency, idempotency, ledger]
 ---

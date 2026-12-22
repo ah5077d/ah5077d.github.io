@@ -1,6 +1,6 @@
 ---
-title: Helm + ArgoCD로 "배포 = Git 커밋" 만들기
-date: 2026-12-22 16:10:00 +0900
+title: 'Helm + ArgoCD로 "배포 = Git 커밋" 만들기'
+date: 2026-12-22 15:10:00 +0900
 categories: [Infra, Kubernetes]
 tags: [gitops, argocd, helm, eks, github-actions]
 ---
