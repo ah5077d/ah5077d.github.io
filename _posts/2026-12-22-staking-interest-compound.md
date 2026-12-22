@@ -1,7 +1,7 @@
 ---
 title: '"월 1%"가 계산 방식마다 다른 이유 — 스테이킹 이자 계산'
 date: 2026-12-22 15:20:00 +0900
-categories: [Backend, Finance]
+categories: [설계, Finance]
 tags: [java, bigdecimal, compound-interest]
 image:
   path: /assets/img/posts/staking.png
