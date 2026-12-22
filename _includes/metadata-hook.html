@@ -1,0 +1,18 @@
+<!-- 한글 본문 폰트: Pretendard -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  html body,
+  html body h1, html body h2, html body h3, html body h4, html body h5,
+  html body .post-title, html body #sidebar {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  html body { letter-spacing: -0.01em; }
+  .post-content { line-height: 1.85; }
+  #sidebar .site-title { letter-spacing: -0.02em; }
+  /* 포인트 색: 프로필 이미지와 같은 오렌지 */
+  #sidebar .site-subtitle { color: #c2621c; font-style: normal; }
+  html[data-mode="dark"] #sidebar .site-subtitle { color: #ffa657; }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-mode="light"]) #sidebar .site-subtitle { color: #ffa657; }
+  }
+</style>

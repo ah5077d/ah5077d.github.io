@@ -3,6 +3,9 @@ title: '"월 1%"가 계산 방식마다 다른 이유 — 스테이킹 이자 �
 date: 2026-12-22 15:20:00 +0900
 categories: [Backend, Finance]
 tags: [java, bigdecimal, compound-interest]
+image:
+  path: /assets/img/posts/staking.png
+  alt: 스테이킹 이자 계산
 ---
 
 스테이킹 상품을 만들면서 "월 1%"라는 한 줄이 계산 방식에 따라 다른 금액이 된다는 걸 여러 번 겪었다.

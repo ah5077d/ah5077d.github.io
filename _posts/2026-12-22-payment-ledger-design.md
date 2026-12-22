@@ -3,6 +3,10 @@ title: 잔액이 틀어지지 않는 출금 흐름 설계하기
 date: 2026-12-22 15:00:00 +0900
 categories: [Backend, Design]
 tags: [spring-boot, mysql, concurrency, idempotency, ledger]
+image:
+  path: /assets/img/posts/payment-ledger.png
+  alt: 출금 흐름 설계
+pin: true
 ---
 
 돈이 움직이는 서비스에서 가장 무서운 건 "잔액이 맞지 않는" 상황이다.
