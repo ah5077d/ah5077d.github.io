@@ -6,7 +6,7 @@
       if (!reduce && !sessionStorage.getItem('hl-booted')) {
         sessionStorage.setItem('hl-booted', '1');
         document.documentElement.classList.add('hl-boot');
-        // 스크립트가 못 불러와져도 화면이 가려진 채로 남지 않게
+        /* 스크립트가 못 불러와져도 화면이 가려진 채로 남지 않게 */
         setTimeout(function () { document.documentElement.classList.remove('hl-boot'); }, 3000);
       }
     } catch (e) {}
