@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>신한나</title>
+<meta name="description" content="가상자산 입출금과 장외거래 서비스를 개발하고 운영하는 백엔드·인프라 엔지니어 신한나의 포트폴리오입니다.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F5F0">
+<link rel="icon" href="./public/images/icon.webp" type="image/webp">
+<link rel="preload" href="./public/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header>
+  <a class="name" href="#">신한나</a>
+  <a class="close" href="#" aria-label="처음 화면으로 돌아가기">닫기</a>
+</header>
+
+<div class="intro">
+  <h1>안녕하세요, 신한나입니다.</h1>
+  <p>돈이 움직이는 시스템을 만듭니다.</p>
+</div>
+
+<main id="detail">
+
+  <section id="payments" hidden>
+    <div class="lead">
+      <img src="./public/images/payments.webp" alt="동전이 들어가는 흰색 장난감 결제 단말기" width="1152" height="864">
+      <h2 tabindex="-1">가상자산 입출금 API</h2>
+      <p class="when">2026년 5월부터, 현재 회사</p>
+      <p>테더 입출금을 API로 제공하는 솔루션으로, 여러 고객사가 쓰고 있습니다. 고객사가 직접 호출하는 입출금 API 서버를 맡고 있습니다.</p>
+      <p class="stack">Java 17, Spring Boot 3, MyBatis, MySQL, MPC 커스터디</p>
+    </div>
+    <div class="tiles">
+      <div class="tile full"><h3>송금은 한 곳에서만</h3><p>온체인 송금은 지갑 코어 서버만 실행합니다. 다른 서비스는 출금 API를 부를 뿐이라, 서비스가 늘어도 돈이 나가는 경로는 늘지 않습니다.</p></div>
+      <div class="tile"><h3>출금은 먼저 묶고, 나중에 확정</h3><p>금액과 수수료를 대기 잔고로 묶어 둡니다. 성공하면 정산하고, 실패하면 되돌립니다.</p></div>
+      <div class="tile"><h3>입금은 자동으로 모으기</h3><p>고객사 이용자 지갑으로 들어온 입금을 자동으로 모아 관리하고, 처리 결과는 고객사 서버로 알려 줍니다.</p></div>
+      <div class="tile full"><h3>입금 반영이 늦어졌을 때</h3><p>로그를 따라가 보니, 처리 대상이 아닌 토큰의 알림에서 처리가 멈춰 있었습니다. 이런 알림은 기록만 남기고 넘어가도록 고쳐, 같은 이유로 다시 멈추지 않게 했습니다.</p></div>
+    </div>
+  </section>
+
+  <section id="wallet" hidden>
+    <div class="lead">
+      <img src="./public/images/wallet.webp" alt="동전이 담긴 산호색 장난감 지갑" width="1152" height="864">
+      <h2 tabindex="-1">지갑 구독 서비스</h2>
+      <p class="when">2026년 10월부터, 현재 회사</p>
+      <p>월 단위로 이용하는 가상자산 지갑 SaaS입니다. 사용자 웹과 관리자 웹, API를 Next.js로 만들고 AWS Amplify에 서버리스로 배포했습니다.</p>
+      <p class="stack">Next.js 15, TypeScript, Node.js, AWS Amplify, Aurora MySQL, Kysely</p>
+    </div>
+    <div class="tiles">
+      <div class="tile full"><h3>가입부터 연장까지</h3><p>가입, 구독 신청, 요금 청구, 기간 연장과 중지까지 한 흐름으로 이어집니다. 관리자는 요금을 정하고 입금을 확인해 구독을 관리합니다.</p></div>
+      <div class="tile full"><h3>지갑 기능은 기존 서버에 맡기기</h3><p>이 서비스는 구독과 청구만 맡습니다. 지갑 생성·회수·중지는 이미 운영 중인 Java 입출금 서버에 서명된 요청으로 맡깁니다.</p></div>
+      <div class="tile"><h3>견적은 한 곳에서 계산</h3><p>요금과 할인 계산을 공용 모듈로 모아, 사용자 화면과 관리자 화면의 금액이 항상 같습니다.</p></div>
+      <div class="tile"><h3>두 앱, 한 저장소</h3><p>사용자 앱과 관리자 앱을 한 저장소에 두고 과금·구독·인증 코드를 함께 씁니다.</p></div>
+      <div class="tile full"><h3>서버리스에서 DB 연결하기</h3><p>요청마다 함수가 새로 뜨면 DB 커넥션이 쌓이기 쉽습니다. HTTP로 동작하는 RDS Data API를 써서 커넥션 풀을 관리할 필요를 없앴습니다.</p></div>
+    </div>
+  </section>
+
+  <section id="otc" hidden>
+    <div class="lead">
+      <img src="./public/images/otc.webp" alt="양쪽 동전 높이가 같은 흰색 장난감 저울" width="1152" height="864">
+      <h2 tabindex="-1">테더 장외거래</h2>
+      <p class="when">2025년 6월부터, 현재 회사</p>
+      <p>브랜드마다 필요한 기능만 켜서 따로 배포하는 거래 플랫폼입니다. 백엔드 개발과 운영을 맡고 있습니다.</p>
+      <p class="stack">Java 17, Spring Boot 3, MyBatis, MySQL, TRON, Ethereum</p>
+    </div>
+    <div class="tiles">
+      <div class="tile full"><h3>USDT 스테이킹</h3><p>회원 스테이킹을 제안하고 기획부터 백엔드, 어드민까지 맡았습니다. 진행 중 이자와 만기 이자가 어긋나지 않게 계산을 일복리로 통일하고, 신청·수령·재연장에는 행 잠금을 걸어 중복 지급을 막았습니다.</p></div>
+      <div class="tile"><h3>USDC 추가</h3><p>USDT만 다루던 구조에 USDC를 더했습니다. 지갑, 주문, 수수료, 리워드, 통계를 모두 자산별로 나눴습니다.</p></div>
+      <div class="tile"><h3>계층별 리워드</h3><p>MySQL 재귀 쿼리로 상위 계층부터 회원까지 한 번에 조회하고, 단계별 리워드를 집계합니다.</p></div>
+      <div class="tile full"><h3>커밋된 뒤에 알림</h3><p>알림은 커밋이 끝난 뒤에만 보냅니다. 취소된 거래의 알림이 나가지 않고, 알림이 실패해도 거래는 되돌아가지 않습니다.</p></div>
+    </div>
+  </section>
+
+  <section id="infra" hidden>
+    <div class="lead">
+      <img src="./public/images/infra.webp" alt="차곡차곡 쌓인 장난감 서버 블록" width="1152" height="864">
+      <h2 tabindex="-1">인프라와 보안</h2>
+      <p class="when">2025년 6월부터, 현재 회사 전 서비스</p>
+      <p>서버 환경은 Terraform으로 만들고, 배포는 Git 커밋으로 합니다. 롤백할 때는 이미지 태그를 이전 커밋으로 되돌립니다.</p>
+      <p class="stack">Terraform, EKS, Helm, ArgoCD, CodePipeline, WAF</p>
+    </div>
+    <div class="tiles">
+      <div class="tile full"><h3>쿠버네티스 업그레이드 중 장애 복구</h3><p>EKS 버전을 올리던 중 서버 CPU 종류(arm64, amd64)가 맞지 않고 노드 라벨이 빠져 서비스가 배치되지 않았습니다. 두 원인을 찾아 바로잡고 복구했습니다.</p></div>
+      <div class="tile"><h3>AWS 계정 이전</h3><p>2026년 12월에 운영 중인 거래 플랫폼을 새 계정으로 옮겼습니다. 운영·개발 환경만 옮기도록 범위를 줄이고, 커스터디 설정과 도메인을 같은 날 바꿔 이전을 마쳤습니다.</p></div>
+      <div class="tile"><h3>관리자 보호</h3><p>운영 서비스에 관리자 2단계 인증과 웹 방화벽을 적용하고, 비밀번호 재설정 방식을 더 안전하게 바꿨습니다.</p></div>
+      <div class="tile full"><h3>입금은 됐는데 자동 집금이 멈췄을 때</h3><p>로그를 추적해 수수료용 잔고 부족을 찾아 복구했습니다. 이후 잔고 확인 화면을 만들고, 일정량 아래로 떨어지면 알림이 오게 했습니다.</p></div>
+    </div>
+  </section>
+
+  <section id="about" hidden>
+    <div class="lead">
+      <img src="./public/images/avatar.webp" alt="노트북을 무릎에 올리고 앉아 있는 장난감 캐릭터" width="1152" height="864">
+      <h2 tabindex="-1">신한나</h2>
+      <p class="when">백엔드·인프라 엔지니어, 6년차</p>
+      <p>지금은 가상자산 입출금과 장외거래 서비스를 개발하고 운영합니다. 이전에는 가상자산 지갑과 암호키 관리 시스템을 만들었습니다.</p>
+      <p class="stack">서일대학교 정보통신공학과 졸업, 정보처리기사</p>
+    </div>
+    <div class="tiles">
+      <div class="tile full career">
+        <h3>현재 회사<span>2025.06 ~ 현재</span></h3>
+        <p>백엔드와 인프라를 중심으로 기획과 디자인까지 맡고, 개발 리드 역할을 하고 있습니다.</p>
+        <ul>
+          <li><b>입출금 API</b>API 서버 개발, 고객사 연동과 운영 대응</li>
+          <li><b>테더 장외거래</b>스테이킹 기획·개발, USDC 추가, 고객사별 버전 운영</li>
+          <li><b>지갑 구독</b>사용자·관리자 웹과 API 개발</li>
+          <li><b>인프라</b>EKS 구축과 배포 자동화, AWS 계정 이전, 비용 절감</li>
+          <li><b>보안</b>관리자 2단계 인증, 웹 방화벽, 비밀번호 재설정 개선</li>
+        </ul>
+      </div>
+      <div class="tile career"><h3>에스케어<span>2023.04 ~ 2024.12</span></h3><p>얼굴인식 가상자산 지갑 Theia의 앱·서버 개발 리드, 디지털자산 관리 플랫폼 SDK, 양도 불가 NFT 티켓</p></div>
+      <div class="tile career"><h3>티모넷<span>2020.12 ~ 2023.04</span></h3><p>하드웨어 KMS 연동 월렛 페라비트, 스마트사인 고도화, FIDO2.0 RP 서버</p></div>
+      <div class="tile"><h3>돈이 움직이는 코드는 더 확인합니다</h3><p>입출금과 잔고 로직은 바뀐 경로를 모두 따라가 본 뒤 배포합니다.</p></div>
+      <div class="tile"><h3>기획은 문서로 남깁니다</h3><p>용어와 책임 범위, 결정한 이유를 적어 같은 기준으로 일합니다.</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" hidden>
+    <h2 tabindex="-1">연락 주세요</h2>
+    <div class="tiles">
+      <a class="tile full" href="mailto:ah5077@kakao.com"><h3>이메일</h3><p>ah5077@kakao.com</p></a>
+      <a class="tile" href="https://github.com/ah5077d" target="_blank" rel="noopener"><h3>GitHub</h3><p>ah5077d</p></a>
+      <a class="tile" href="https://ah5077d.github.io/blog/"><h3>블로그</h3><p>Hanna.log</p></a>
+      <a class="tile full" href="https://ah5077d.github.io/backend-playground/"><h3>Backend Playground</h3><p>직접 조작하며 배우는 백엔드 학습 사이트</p></a>
+    </div>
+  </section>
+</main>
+
+<nav id="objects" aria-label="둘러보기">
+  <a href="#about">소개</a>
+  <a href="#payments">입출금 API</a>
+  <a href="#otc">장외거래</a>
+  <a href="#wallet">지갑 구독</a>
+  <a href="#infra">인프라</a>
+  <a href="#contact">연락처</a>
+</nav>
+
+<script src="./main.js" type="module"></script>
+</body>
+</html>

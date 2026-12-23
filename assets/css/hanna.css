@@ -170,7 +170,7 @@ article .content h4::before { content: "####"; }
 
 /* ---------- 사이드바 아바타: 호버하면 ASCII ---------- */
 #sidebar #avatar {
-  background: #0d1117 url("/assets/img/avatar-ascii.png") center / cover no-repeat; border-radius: 50%; overflow: hidden;
+  background: #0d1117 url("../img/avatar-ascii.png") center / cover no-repeat; border-radius: 50%; overflow: hidden;
 }
 #sidebar #avatar img { transition: opacity .35s ease; }
 #sidebar #avatar:hover img { opacity: 0; }

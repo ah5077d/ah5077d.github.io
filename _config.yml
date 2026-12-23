@@ -159,7 +159,7 @@ pwa:
 paginate: 10
 
 # The base URL of your site
-baseurl: ""
+baseurl: "/blog" # 사이트 첫 화면은 portfolio/, 블로그는 /blog
 
 # ------------ The following options are not recommended to be modified ------------------
 
@@ -215,6 +215,7 @@ compress_html:
     envs: [development]
 
 exclude:
+  - portfolio
   - "*.gem"
   - "*.gemspec"
   - docs

@@ -30,3 +30,6 @@ assets/js/dist
 *~
 .DS_Store
 Thumbs.db
+
+# 포트폴리오에 포함된 three.js 는 올린다
+!portfolio/vendor/

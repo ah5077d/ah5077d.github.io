@@ -42,7 +42,7 @@
   function intro() {
     var list = document.getElementById('post-list');
     var path = location.pathname.replace(/index\.html$/, '');
-    if (!list || (path !== '/' && path !== '')) return;
+    if (!list || (path !== '/blog/')) return;
 
     var box = document.createElement('div');
     box.className = 'hl-term';

@@ -1,5 +1,10 @@
 #  The contact options.
 
+- type: portfolio
+  icon: "fas fa-house"
+  url: "https://ah5077d.github.io/"
+  noblank: true
+
 - type: github
   icon: "fab fa-github"
 

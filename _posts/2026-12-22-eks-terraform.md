@@ -89,7 +89,7 @@ terraform plan -out=phase1.tfplan \
 ### 3. 노드그룹 라벨이 빠지면 파드가 전부 Pending
 
 `required` nodeAffinity는 조건에 맞는 노드가 하나도 없으면 파드를 아예 띄우지 않는다.
-예전에 노드그룹을 새로 만들면서 라벨을 빠뜨려 ArgoCD가 100분 가까이 Pending이었던 적이 있다 ([그때 기록](/posts/eks-upgrade-pending-pods/)).
+예전에 노드그룹을 새로 만들면서 라벨을 빠뜨려 ArgoCD가 100분 가까이 Pending이었던 적이 있다 ([그때 기록]({{ site.baseurl }}/posts/eks-upgrade-pending-pods/)).
 그래서 라벨을 노드그룹 정의에 넣어, 노드가 바뀌어도 항상 붙도록 했다.
 
 ```hcl

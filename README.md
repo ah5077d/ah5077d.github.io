@@ -1,6 +1,7 @@
 # Hanna.log
 
-https://ah5077d.github.io — [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) 테마 기반 블로그
+- https://ah5077d.github.io : 포트폴리오 (`portfolio/`)
+- https://ah5077d.github.io/blog : [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) 테마 기반 블로그
 
 ## 글 쓰기
 
