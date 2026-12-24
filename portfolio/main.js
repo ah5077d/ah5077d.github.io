@@ -123,6 +123,8 @@ function start() {
     return { el, id, i, holder, model, rot: model.rotation.clone(), parts: { float: find('float'), sway: find('sway'), pan: find('pan'), nod: find('nod') },
       base: find('float').map((o) => o.position.y), x: 0, y: 0, vx: 0, vy: 0, s: 0, hover: 0, spin: 0, drag: null };
   });
+  const marker = new Group(); coin(marker, 1); scene.add(marker);   // 도크에서 지금 보는 항목을 가리키는 동전
+  let mx = 0, mark = 0;
   const coins = Array.from({ length: 7 }, () => { const g = new Group(); coin(g, 1); scene.add(g); return g; });
 
   /* 배치 (px). 첫 화면은 수조 안 비율, 상세 화면은 도크 한 줄 */
@@ -152,14 +154,14 @@ function start() {
     pad.width = Math.round(W * dpr); pad.height = Math.round(H * dpr);
     const c = pad.getContext('2d'); c.scale(dpr, dpr); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#000';
     const one = $('h1').textContent, two = $('.intro p').textContent;
-    const big = narrow ? W * 0.06 : Math.min(W * 0.044, H * 0.078), sub = big * (narrow ? 0.74 : 0.62), cy = home[1] + home[3] * (narrow ? .39 : .445);
-    c.letterSpacing = `${-big * 0.022}px`; c.font = `300 ${big}px SUIT`; c.fillText(one, W / 2, cy - big * .1);
-    c.letterSpacing = '0px'; c.font = `350 ${sub}px SUIT`; c.fillText(two, W / 2, cy + big * 1.22);
+    const big = narrow ? W * 0.064 : Math.min(W * 0.046, H * 0.082), sub = big * (narrow ? 0.7 : 0.52), cy = home[1] + home[3] * (narrow ? .39 : .445);
+    c.letterSpacing = `${-big * 0.022}px`; c.font = `500 ${big}px SUIT`; c.fillText(one, W / 2, cy - big * .1);
+    c.letterSpacing = '0px'; c.font = `400 ${sub}px SUIT`; c.fillText(two, W / 2, cy + big * 1.22);
     tex.dispose(); tex.needsUpdate = true;
     for (const t of things) if (!t.s) { [t.x, t.y] = goal(t); t.s = view ? dockSize : size; }
   }
   const goal = (t) => {
-    if (view) return [dock[0] + dock[2] * (t.i + .5) / 6, dock[1] + dock[3] / 2 - (t.id === view ? 7 : 0)];
+    if (view) return [dock[0] + dock[2] * (t.i + .5) / 6, dock[1] + dock[3] / 2 - (t.id === view ? (dock[3] > 80 ? 10 : 6) : 0)];
     const [u, v] = (narrow ? NARROW : WIDE)[t.id];
     return [home[0] + home[2] * u, home[1] + home[3] * v];
   };
@@ -221,12 +223,12 @@ function start() {
     const deep = narrow ? W * .04 : Math.min(W * .034, H * .055);
     U.uStep.value = lerp(deep, 7, k);
     U.uTilt.value.set(-ptr.x, -ptr.y).multiplyScalar(calm ? 0 : lerp(16, 0, k));
-    shade.material.opacity = lerp(.27, .15, k);
+    shade.material.opacity = lerp(narrow ? .18 : .25, .12, k);
     U.uTextOn.value = 1 - Math.min(1, k * 3.5);
 
     for (const t of things) {
       let [gx, gy] = goal(t);
-      if (!view && !calm) { gx += Math.sin(time * .55 + t.i * 1.9) * size * .045 - ptr.x * 26; gy += Math.cos(time * .7 + t.i * 1.3) * size * .06 - ptr.y * 20; }
+      if (!view && !calm) { gx += Math.sin(time * .55 + t.i * 1.9) * size * .025 - ptr.x * 26; gy += Math.cos(time * .7 + t.i * 1.3) * size * .035 - ptr.y * 20; }
       if (t.drag) { gx = t.drag.x + t.drag.dx; gy = t.drag.y + t.drag.dy; }
       if (calm) { t.x = gx; t.y = gy; } else {
         const st = t.drag ? 260 : 62, da = t.drag ? 26 : 11.5;
@@ -236,7 +238,7 @@ function start() {
       const on = t.over || t.el.matches(':focus-visible') || t.id === view;
       t.hover += (on - t.hover) * near(9);
       t.s += ((view ? dockSize : size) - t.s) * near(7);
-      const s = t.s * (1 + t.hover * .1), z = lerp(LIFT, .7, k), u = place(t.holder, t.x, t.y, z);
+      const s = t.s * (1 + t.hover * .1), z = lerp(LIFT, .45, k), u = place(t.holder, t.x, t.y, z);
       t.holder.scale.setScalar(s * u / 2.4);
       const wob = calm ? 0 : 1;
       t.model.rotation.set(
@@ -265,11 +267,16 @@ function start() {
       const u = place(g, rx + inset + x - ptr.x * 16, ry + inset + y - ptr.y * 16, .1);
       g.visible = rad > .5; g.scale.setScalar(Math.max(rad * u, .0001)); 
     });
+    const at = links.findIndex((a) => a.hash === `#${view}`), big = dock[3] > 80;
+    if (at >= 0) { const to = dock[0] + dock[2] * (at + .5) / 6; mx = mark < .01 ? to : mx + (to - mx) * near(12); }
+    mark += ((view && mix === 1 ? 1 : 0) - mark) * near(12);
+    marker.visible = mark > .01;
+    if (marker.visible) marker.scale.setScalar((big ? 6 : 5) * mark * place(marker, mx, dock[1] + dock[3] - (big ? 11 : 9), .1));
     gl.render(scene, camera);
   }
 
   const run = () => { cancelAnimationFrame(raf); if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   document.addEventListener('visibilitychange', run);
   addEventListener('resize', layout);
-  Promise.all([document.fonts.load('300 40px SUIT', '안녕'), document.fonts.load('350 40px SUIT', '돈')]).finally(() => { layout(); run(); root.classList.add('ready'); });
+  Promise.all([document.fonts.load('500 40px SUIT', '신'), document.fonts.load('400 40px SUIT', '돈')]).finally(() => { layout(); run(); root.classList.add('ready'); });
 }
